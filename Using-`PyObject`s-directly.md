@@ -1,4 +1,4 @@
-# Using `PyObject`s directly
+Example
 
 ```js
 import { pymport } from "pymport";
@@ -20,3 +20,12 @@ const b = np.get("ones").call([2, 3], { dtype: np.get("int16") });
 // PyObject.toJS() converts to JS
 console.log(a.get("tolist").call().toJS());
 ```
+
+A `PyObject` can be used directly by calling
+* `.get()` to use the Python member operator `.`
+* `.call()` to invoke a Python callable
+* `.item()` to use the Python subscript operator `[]`
+* As JavaScript does not have operator overloading, all overloaded operators must be called explicitly, for example adding numpy arrays:
+  ```js
+  const sum = a.get('__add__').call(b);
+  ```
