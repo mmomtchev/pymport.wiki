@@ -9,6 +9,7 @@ Two two interpreters share the same main thread and memory space. Python objects
 When passing objects between the interpreters:
 * JavaScript to Python conversion is automatic and by copying
 * Python objects are passed by reference to JavaScript as a `PyObject`, refer to [Using PyObjects directly](./Using-PyObjects-directly) and [Using proxified PyObjects](./Using-proxified-PyObjects)
+* There is a loose types equivalence between Python and JavaScript allowing to transform variables, refer to [Types equivalence](./Types-equivalence), including the section of passing functions and handling exceptions
 * Inline Python is also supported through [pyval](./Inline-Python.md)
 
 Functions also can be freely passed between the two interpreters. Every time a cross-language function is called, it is executed by the corresponding interpreter. Their arguments will be converted according to the same rules.

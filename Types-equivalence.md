@@ -82,7 +82,7 @@ In theory, this should combine the performance of the direct access mode with th
 
 `proxify` is a much better way to have an interface with a native feel.
 
-# Notes on functions
+# Functions
 
 Since 1.1 functions can be freely passed between Python and JavaScript.
 
@@ -106,6 +106,10 @@ const c = np.get('ones').toJS();
 
 All three of those can also be used as a Python object to be passed as an argument to a Python function.
 
-If the Python function throws, JavaScript will receive a normal JavaScript `Error` object containing the Python error message prefixed with `Python exception`. This object will be extended with an additional attribute, `pythonTrace` which will be a `PyObject` containing the Python traceback.
+When passing a JavaScript function to Python, the resulting object has a special Python type `pymport.js_function`, that cannot be constructed in any other way. It is a Python callable that is otherwise indistinguishable from a Python function.
 
-When passing a JavaScript function to Python, the resulting object has a special Python type `pymport.js_function`, that cannot be constructed in any other way. It is a Python callable that is otherwise indistinguishable from a Python function. If the JavaScript function throws, Python will receive a generic `Exception` object containing the JavaScript error message. If Python does not handle this error, the error will eventually propagate back to the calling JavaScript code where it will be a JavaScript `Error` object containing a `pythonTrace` with the Python part of the stack.
+# Exceptions
+
+When the Python code raises an exception, it can be catched from JavaScript. The Python exception will be transformed to a normal JavaScript `Error` object containing the Python error message prefixed with `Python exception`. This object will be extended with an additional attribute, `pythonTrace` which will be a `PyObject` containing the Python traceback. This traceback can be processed with the usual Python `traceback` module.
+
+If a JavaScript callback passed to Python throws, the Python code will receive a a generic `Exception` object containing the JavaScript error message. If Python does not handle this error, the error will eventually propagate back to the calling JavaScript code where it will be a JavaScript `Error` object containing a `pythonTrace` with the Python part of the stack.
