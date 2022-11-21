@@ -2,12 +2,11 @@ These examples can be found in the `examples` directory.
 
 # `matplotlib`
 
-// Example from
-// https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_colors.html#sphx-glr-gallery-lines-bars-and-markers-bar-colors-py
+Example from
+https://matplotlib.org/stable/gallery/lines_bars_and_markers/bar_colors.html#sphx-glr-gallery-lines-bars-and-markers-bar-colors-py
 
-/*
-Original Python code
-
+Original Python code:
+```Python
 import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots()
@@ -24,8 +23,7 @@ ax.set_title('Fruit supply by kind and color')
 ax.legend(title='Fruit color')
 
 plt.show()
-*/
-
+```
 
 const { pymport, proxify } = require('pymport');
 const plt = proxify(pymport('matplotlib.pyplot'));
