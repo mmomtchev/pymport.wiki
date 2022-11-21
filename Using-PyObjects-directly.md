@@ -1,5 +1,7 @@
 A `PyObject` can be used from JavaScript as follows:
 
+*for a slightly more readable interface that omits the `.get()`/`.call()` part at a small performance cost refer to [Using proxified PyObjects](./Using-proxified-PyObjects)*
+
 ```js
 import { pymport } from "pymport";
 
