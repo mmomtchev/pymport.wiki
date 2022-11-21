@@ -25,6 +25,7 @@ ax.legend(title='Fruit color')
 plt.show()
 ```
 
+```js
 const { pymport, proxify } = require('pymport');
 const plt = proxify(pymport('matplotlib.pyplot'));
 
@@ -45,3 +46,4 @@ ax.set_title('Fruit supply by kind and color');
 ax.legend({ title: 'Fruit color' });
 
 plt.show();
+```
