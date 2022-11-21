@@ -1,4 +1,4 @@
-Example
+A `PyObject` can be used from JavaScript as follows:
 
 ```js
 import { pymport } from "pymport";
