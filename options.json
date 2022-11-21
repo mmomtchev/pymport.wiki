@@ -13,6 +13,7 @@
       "Types-equivalnece.md",
       "Using-proxified-PyObjects.md",
       "Python-specific-features.md",
+      "Inline-Python.md",
       "More-complex-examples.md",
       "Performance.md"
     ]
