@@ -2,6 +2,8 @@
 
 ```js
 import { pymport, proxify } from "pymport";
+// Starting from 1.2
+// import { pymport } from "pymport/profixied";
 
 // Python: import numpy as np
 // np is a JS proxy object and everything returned through this object will also be proxified
