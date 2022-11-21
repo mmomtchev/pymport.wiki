@@ -1,7 +1,7 @@
   * [Home](./Home)
   * [Installation](./Installation)
   * [Using PyObjects directly](./Using-PyObjects-directly)
-  * [Types equivalnece](./Types-equivalnece)
+  * [Types equivalence](./Types-equivalence)
   * [Using proxified PyObjects](./Using-proxified-PyObjects)
   * [Python specific features](./Python-specific-features)
   * [Inline Python](./Inline-Python)
