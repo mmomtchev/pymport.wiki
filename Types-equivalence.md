@@ -61,7 +61,7 @@ Additionally, a native JavaScript object can be created by calling `.toJS()` (or
 * A `bool` becomes a `bool`
 * `None` becomes `null`
 * An unicode string becomes a `string`
-* A `list` or a `tuple` become an `array`
+* A `list`, a `tuple`, a `set` or a `frozenset` becomes an `Array`
 * A `dict` becomes an object
 * Any object implementing the Buffer Protocol - `bytes`, `bytearray` or a `memoryview` - becomes a `Buffer`. The memory referenced by the `Buffer` is a copy of the Python memory
 * A callable becomes a native (binary) function that references a trampoline which converts arguments and invokes the Python function
