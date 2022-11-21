@@ -50,14 +50,11 @@ ax.legend({ title: 'Fruit color' });
 plt.show();
 ```
 
-# graph_tool
+# `graph_tool`
 
 One of the official examples from https://graph-tool.skewed.de/static/doc/quickstart.html
 
-
 ```js
-// JS version of the official example from https://graph-tool.skewed.de/static/doc/quickstart.html
-
 const { pymport, proxify, PyObject, pyval } = require('pymport');
 const gt = proxify(pymport('graph_tool.all'));
 const np = proxify(pymport('numpy'));
