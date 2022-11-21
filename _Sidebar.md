@@ -1,6 +1,7 @@
   * [Home](./Home)
   * [Installation](./Installation)
   * [Using PyObjects directly](./Using-PyObjects-directly)
+  * [Converting objects between JavaScript and Python](./Converting-objects-between-JavaScript-and-Python)
   * [Using proxified PyObjects](./Using-proxified-PyObjects)
   * [More complex examples](./More-complex-examples)
 
