@@ -10,7 +10,7 @@
       "Home.md",
       "Installation.md",
       "Using-PyObjects-directly.md",
-      "Converting-objects-between-JavaScript-and-Python.md",
+      "Passing-data-between-JavaScript-and-Python.md",
       "Using-proxified-PyObjects.md",
       "More-complex-examples.md",
       "Performance.md"
