@@ -1,7 +1,7 @@
   * [Home](./Home)
   * [Installation](./Installation)
   * [Using PyObjects directly](./Using-PyObjects-directly)
-  * [Passing data between JavaScript and Python](./Passing-data-between-JavaScript-and-Python)
+  * [Types equivalnece](./Types-equivalnece)
   * [Using proxified PyObjects](./Using-proxified-PyObjects)
   * [More complex examples](./More-complex-examples)
   * [Performance](./Performance)
