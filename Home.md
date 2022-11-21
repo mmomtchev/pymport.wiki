@@ -13,6 +13,21 @@ When passing objects between the interpreters:
 
 Functions also can be freely passed between the two interpreters. Every time a cross-language function is called, it is executed by the corresponding interpreter. Their arguments will be converted according to the same rules.
 
+While `pymport` itself supports `worker_thread`, it does not provide any locking. Unlike Node.js, Python threads share the same single environment and `PyObject`s will be shared among all threads. Although it currently can be made to work - if one understands the `pymport` internals well enough - multi-threading is not safe and it is currently not supported.
+
+## Importing user modules from the current directory
+
+`pymport` is made for using Python libraries in Node.js. When importing Python modules, by default `pymport` will search only the library paths.
+
+In order to import a user module from the current directory, or any other user directory, `PYTHONPATH` must be set accordingly *before* initializing Python. In CommonJS this can be set before the `require`:
+
+```js
+process.env['PYTHONPATH'] = _dirname;
+const { pymport } = require('pymport');
+```
+
+In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH` should be set from the environment.
+
 # Known Issues
 
 *   In 1.0 the V8 GC does not take into account the memory held by a `PyObject`s when deciding if they should be GCed or when the heap limit has been reached

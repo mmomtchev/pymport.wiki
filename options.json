@@ -15,7 +15,8 @@
       "Python-specific-features.md",
       "Inline-Python.md",
       "More-complex-examples.md",
-      "Performance.md"
+      "Performance.md",
+      "API.md"
     ]
   },
   "separator": "#",

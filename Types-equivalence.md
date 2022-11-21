@@ -68,6 +68,20 @@ Additionally, a native JavaScript object can be created by calling `.toJS()` (or
 * A module becomes an object
 * Everything else remains a PyObject
 
+### Using `toJS()` on the module object
+
+Direct conversion of the Python module object itself to a JavaScript object is supported too, but this is the least compatible mode, as some Python constructs cannot be expressed in JS:
+
+```js
+// np is a plain JS object whose properties are the numpy methods
+const np = pymport("numpy").toJS();
+const a = np.arange(15).reshape(3, 5);
+```
+
+In theory, this should combine the performance of the direct access mode with the comfort of the `proxify` interface. In reality many Python-specific features will be impossible to express. In particular, in this example, there is no way to make the chaining of numpy methods work unless the returned value is converted to JavaScript at each step - which will have a huge performance impact.
+
+`proxify` is a much better way to have an interface with a native feel.
+
 # Notes on functions
 
 Since 1.1 functions can be freely passed between Python and JavaScript.
