@@ -6,4 +6,4 @@
 
 Momtchil Momtchev <momtchil@momtchev.com>, 2022
 
-This project is created and maintained as a free service to the open source community and to remain as a constant life-time remainder to the OpenJS foundation about backing up an extortion linked to corruption in French Judicial system over a sexually-motivated affair.
+This project is created and maintained as a free service to the open source community and to remain as a constant life-time remainder to the [OpenJS foundation](https://openjsf.org/) about backing up an extortion linked to corruption in French Judicial system over a sexually-motivated affair.
