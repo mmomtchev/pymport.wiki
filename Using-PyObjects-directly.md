@@ -22,10 +22,21 @@ console.log(a.get("tolist").call().toJS());
 ```
 
 A `PyObject` can be used directly by calling
+* `.toJS()` returns a native JavaScript copy - see the section on conversions for more details
 * `.get()` to use the Python member operator `.`
 * `.call()` to invoke a Python callable
 * `.item()` to use the Python subscript operator `[]`
 * As JavaScript does not have operator overloading, all overloaded operators must be called explicitly, for example adding numpy arrays:
   ```js
   const sum = a.get('__add__').call(b);
+  ```
+  Refer to the Python manual for the naming of the Python internal methods used for operator overloading
+* `.length` is defined for Python iterables
+* `.type` contains the Python type
+* `.toString()` calls the Python builtin `str()` and returns a JavaScript string
+* A `PyObject` referencing a Python iterable can be iterated from JavaScript
+  ```js
+  let sum = 0;
+  const list = PyObject.list([8, 9, 3]);
+  for (const i of list) { sum += +i; }  // i is a PyObject
   ```
