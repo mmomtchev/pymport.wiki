@@ -3,6 +3,7 @@
   * [Using PyObjects directly](./Using-PyObjects-directly)
   * [Types equivalnece](./Types-equivalnece)
   * [Using proxified PyObjects](./Using-proxified-PyObjects)
+  * [Python specific features](./Python-specific-features)
   * [More complex examples](./More-complex-examples)
   * [Performance](./Performance)
 

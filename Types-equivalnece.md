@@ -3,7 +3,7 @@
 When passing objects between the interpreters:
 * JavaScript to Python conversion is automatic and by copying
 * Python objects are passed by reference to JavaScript as a `PyObject`
-  * they can be automatically converted to JavaScript when the context permits it - as governed by the `Symbol.toPrimitive()` rules - for example in `+a + 2` is `a` is a `PyObject` containing a number, it will be automatically converted to a JavaScript `number`
+  * they can be automatically converted to JavaScript when the context permits it - as governed by the `Symbol.toPrimitive()` rules - for example in `+a + 2` if `a` is a `PyObject` containing a number, it will be automatically converted to a JavaScript `number`
   * they can be explicitly converted to JavaScript by calling `.toJS()`
   * they can be directly interacted with it - for example if a `PyObject` is a Python `list`, then JavaScript can directly call its `append` method
 

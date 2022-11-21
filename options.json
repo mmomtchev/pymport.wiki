@@ -12,6 +12,7 @@
       "Using-PyObjects-directly.md",
       "Types-equivalnece.md",
       "Using-proxified-PyObjects.md",
+      "Python-specific-features.md",
       "More-complex-examples.md",
       "Performance.md"
     ]
