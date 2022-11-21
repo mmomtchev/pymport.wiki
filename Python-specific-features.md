@@ -32,6 +32,22 @@ const df3 = df.item(df.item("C").__le__(3));
 assert.deepEqual(df3.values.tolist().toJS(), [[0, 1, 2]]);
 ```
 
+# Lvalues
+
+As JavaScript lacks lvalues, assignments of the form
+
+```Python
+a[i] = x
+```
+
+are not possible. In fact, under the hood, these are also a special case of operator overloading:
+
+```js
+a.__setitem__(i, x);
+```
+
+This also works if `x` is an object.
+
 # Slices
 
 Slices can be expressed and used too:

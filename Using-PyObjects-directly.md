@@ -35,6 +35,7 @@ A `PyObject` can be used directly by calling
   ```js
   let sum = 0;
   const list = PyObject.list([8, 9, 3]);
-  for (const i of list) { sum += +i; }  // i is a PyObject
+  for (const i of list) { sum += +i; }  // i is a PyObject, +i is a number
   ```
-* Refer to [Python specific features](./Python-specific-features) for how to express Python-specific features absent from JavaScript such as operator overloading, slices and using objects as subscript indices.
+  
+* Refer to [Python specific features](./Python-specific-features) for how to express Python-specific features absent from JavaScript such as operator overloading, lvalues, slices and using objects as subscript indices.
