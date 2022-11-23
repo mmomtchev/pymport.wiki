@@ -56,3 +56,14 @@ Slices can be expressed and used too:
 //memoryview(b'123')[::2]
 PyObject.memoryview(Buffer.from('123')).item(PyObject.slice({step: 2}))
 ```
+
+# ***[New in 1.2]*** Python type coercion
+
+Python type coercion of the `int(object)` type is supported by explicitly calling the desired constructor with the target object:
+
+```js
+const i = PyObject.int(obj);        // obj can be any object that implements conversion to int
+const f = PyObject.float(obj);      // obj can be any object that implements conversion to float
+const l = PyObject.list(iterable);  // iterable can be any iterable
+const t = PyObject.tuple(list);     // list must be a list
+```
