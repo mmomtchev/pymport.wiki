@@ -74,7 +74,7 @@ Direct conversion of the Python module object itself to a JavaScript object is s
 
 ```js
 // np is a plain JS object whose properties are the numpy methods
-const np = pymport("numpy").toJS();
+const np = pymport('numpy').toJS();
 const a = np.arange(15).reshape(3, 5);
 ```
 

@@ -1,13 +1,13 @@
 `proxify` offers an alternative and more readable interface at a small performance cost per call.
 
 ```js
-import { pymport, proxify } from "pymport";
+import { pymport, proxify } from 'pymport';
 // Starting from 1.2
-// import { pymport } from "pymport/profixied";
+// import { pymport } from 'pymport/profixied';
 
 // Python: import numpy as np
 // np is a JS proxy object and everything returned through this object will also be proxified
-const np = proxify(pymport("numpy"));
+const np = proxify(pymport('numpy'));
 
 // Python: a = np.arange(15).reshape(3, 5)
 // a is a JS proxy object
