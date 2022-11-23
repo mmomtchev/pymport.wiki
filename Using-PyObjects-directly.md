@@ -30,7 +30,10 @@ A `PyObject` can be used directly by calling
 * `.item()` to use the Python subscript operator `[]`
 * `.length` is defined for Python iterables
 * `.type` contains the Python type
+* `.callable` indicates if the object is callable (ie it is a function)
+* `.constr` returns the Python constructor, a callable `PyObject`
 * `.toString()` calls the Python builtin `str()` and returns a JavaScript string
+* `.id` contains an unique identifier that is generally the same as the Python `id()`
 * A `PyObject` referencing a Python iterable can be iterated from JavaScript
   ```js
   let sum = 0;
@@ -39,3 +42,17 @@ A `PyObject` can be used directly by calling
   ```
   
 * Refer to [Python specific features](./Python-specific-features) for how to express Python-specific features absent from JavaScript such as operator overloading, lvalues, slices and using objects as subscript indices.
+
+
+The can be only one `PyObject` for one Python object. This means that these tests works as expected:
+
+```js
+const a = np.get('ones').call([2, 3]);
+assert.isTrue(a.constr == np.get('ndarray'))
+```
+
+or with proxified objects:
+```js
+const a = np.ones([2, 3]);
+assert.isTrue(a.constr == np.ndarray)
+```
