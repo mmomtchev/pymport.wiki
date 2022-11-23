@@ -86,7 +86,11 @@ In theory, this should combine the performance of the direct access mode with th
 
 Since 1.1 functions can be freely passed between Python and JavaScript.
 
-As when calling Python functions, argument conversion from JavaScript to Python is always automatic. Conversion from Python to JavaScript is automatic only when it can be deduced from the context (in `a + 1`, `a` will be converted to `number`) according to the rules governing `Symbol.toPrimitive`. In all other cases, `toJS()` must be called.
+As when calling Python functions, argument conversion from JavaScript to Python is always automatic.
+
+***[New in 1.2]*** Conversion from Python to JavaScript is automatic only when it can be deduced from the context (in `a + 1`, `a` will be converted to `number`) according to the rules governing `Symbol.toPrimitive`. In all other cases, `toJS()` must be called.
+
+***[New in 1.2]*** If the function is passed to Python through a proxified method, it will receive proxified `PyObject` arguments.
 
 If JavaScript calls a Python function with an unsupported type (`Symbol` for example), the call will throw.
 
