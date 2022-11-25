@@ -16,6 +16,8 @@ Functions also can be freely passed between the two interpreters. Every time a c
 
 While `pymport` itself supports `worker_thread`, it does not provide any locking. Unlike Node.js, Python threads share the same single environment and `PyObject`s will be shared among all threads. Although it currently can be made to work - if one understands the `pymport` internals well enough - multi-threading is not safe and it is currently not supported.
 
+***[New in 1.3]*** Full multi-threading safety is guaranteed, asynchronous calling from and into Python threads is supported.
+
 ## Importing user modules from the current directory
 
 `pymport` is made for using Python libraries in Node.js. When importing Python modules, by default `pymport` will search only the library paths.
