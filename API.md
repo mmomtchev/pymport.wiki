@@ -157,7 +157,7 @@ None becomes null.
 
 An unicode string becomes a string.
 
-A list or a tuple become an array.
+A list, a tuple, a set or a frozenset becomes an array
 
 A dictionary becomes an object.
 
@@ -201,9 +201,9 @@ Returns **string**&#x20;
 
 ### int
 
-Construct a PyObject integer from a JS number
+Construct a PyObject integer from a JS number or a PyObject
 
-Type: function (v: (number | bigint)): [PyObject](#pyobject)
+Type: function (v: (number | bigint | [PyObject](#pyobject))): [PyObject](#pyobject)
 
 #### Parameters
 
@@ -213,9 +213,9 @@ Returns **[PyObject](#pyobject)**&#x20;
 
 ### float
 
-Construct a PyObject float from a JS number
+Construct a PyObject float from a JS number or a PyObject
 
-Type: function (v: number): [PyObject](#pyobject)
+Type: function (v: (number | [PyObject](#pyobject))): [PyObject](#pyobject)
 
 #### Parameters
 
@@ -249,25 +249,25 @@ Returns **[PyObject](#pyobject)**&#x20;
 
 ### list
 
-Construct a PyObject list from a JS array
+Construct a PyObject list from a JS array or an iterable PyObject
 
-Type: function (array: Array\<any>): [PyObject](#pyobject)
+Type: function (array: (Array\<any> | [PyObject](#pyobject))): [PyObject](#pyobject)
 
 #### Parameters
 
-*   `array` **Array\<any>**&#x20;
+*   `array` **(Array\<any> | [PyObject](#pyobject))**&#x20;
 
 Returns **[PyObject](#pyobject)**&#x20;
 
 ### tuple
 
-Construct a PyObject tuple from a JS array
+Construct a PyObject tuple from a JS array or a PyObject list
 
-Type: function (array: Array\<any>): [PyObject](#pyobject)
+Type: function (array: (Array\<any> | [PyObject](#pyobject))): [PyObject](#pyobject)
 
 #### Parameters
 
-*   `array` **Array\<any>**&#x20;
+*   `array` **(Array\<any> | [PyObject](#pyobject))**&#x20;
 
 Returns **[PyObject](#pyobject)**&#x20;
 
@@ -424,8 +424,8 @@ Returns **[PyObject](#pyobject)**&#x20;
 
 ## proxify
 
-Create a profixied version of a PyObject that works like a native Python object.
-All values returned by its methods will also be profixied.
+Create a proxified version of a PyObject that works like a native Python object.
+All values returned by its methods will also be proxified.
 
 ### Parameters
 
