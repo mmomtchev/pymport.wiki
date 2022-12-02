@@ -13,6 +13,7 @@ You should be aware that:
 * `pymport` will also release the GIL when the Python code has re-entered JavaScript by calling a passed JavaScript callback.
 * When calling JavaScript from a background thread, this thread will block until V8 is available to run the callback - as V8 is not preemptive. While waiting, the GIL won't be held, allowing for other Python code to run.
 * Unlike JavaScript, Python threads share the same memory storage - this means that `worker_thread`s will share one Python environment. As Python supports multiple interpreter instances, this can eventually no longer be the case in a future version.
+* Zero-copy transfers of `PyObject`s between `worker_thread`s are not yet supported - but are planned.
 
 # JavaScript `async` / `await`
 
