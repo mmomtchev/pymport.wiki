@@ -67,3 +67,34 @@ const f = PyObject.float(obj);      // obj can be any object that implements con
 const l = PyObject.list(iterable);  // iterable can be any iterable
 const t = PyObject.tuple(list);     // list must be a list
 ```
+
+# ***[New in 1.3]*** `with`
+
+Version 1.3 introduces `PyObject.with` allowing to make use of the Python `with` semantics:
+
+```python
+r = []
+with np.nditer(a) as it:
+  for a in it:
+    r.append(int(a))
+```
+
+becomes (raw access):
+
+```js
+const r = [];
+np.get('nditer').call(a).with((it: PyObject) => {
+  for (const a of it)
+    r.push(+a);
+});
+```
+
+or (with `proxify`):
+
+```js
+const r = [];
+np.nditer(a).with((it: PyObject) => {
+  for (const a of it)
+    r.push(+a);
+});
+```
