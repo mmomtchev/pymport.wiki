@@ -4,6 +4,7 @@
   * [Types equivalence](./Types-equivalence)
   * [Using proxified PyObjects](./Using-proxified-PyObjects)
   * [Python specific features](./Python-specific-features)
+  * [Async](./Async)
   * [Inline Python](./Inline-Python)
   * [More complex examples](./More-complex-examples)
   * [Performance](./Performance)

@@ -10,13 +10,10 @@ When passing objects between the interpreters:
 * JavaScript to Python conversion is automatic and by copying
 * Python objects are passed by reference to JavaScript as a `PyObject`, refer to [Using PyObjects directly](./Using-PyObjects-directly) and [Using proxified PyObjects](./Using-proxified-PyObjects)
 * There is a loose types equivalence between Python and JavaScript allowing to transform variables, refer to [Types equivalence](./Types-equivalence), including the section of passing functions and handling exceptions
-* Inline Python is also supported through [pyval](./Inline-Python.md)
+* Inline Python is also supported through [pyval](./Inline-Python)
+* ***[New in 1.3]*** Read about asynchronous execution and multithreading in [Asynchronous and background Python](./Async)
 
 Functions also can be freely passed between the two interpreters. Every time a cross-language function is called, it is executed by the corresponding interpreter. Their arguments will be converted according to the same rules.
-
-***[New in 1.3]*** Full multi-threading safety is guaranteed and `worker_thread`s are supported. Asynchronous calling of Python functions through `callAsync` in a background thread from the libuv pool is also supported.
-* The Python interpreter is single-threaded and two threads cannot simultaneously run Python code. Well-written native extensions such as `numpy` will release the lock when running C/C++ code to allow for parallel execution. This means that if JavaScript calls asynchronously a Python function, all attempts at accessing a `PyObject` will block until that function has released the Python Global Interpreter Lock. This is a Python restriction that cannot be avoided.
-* Unlike JavaScript, Python threads share the same memory storage - this means that `worker_thread`s will share one Python environment. As Python supports multiple interpreter instances, this can eventually no longer be the case in a future version.
 
 ## Importing user modules from the current directory
 
