@@ -37,6 +37,7 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 *   In 1.1 and later the V8 GC takes into account the memory held by a `PyObject` when it is initially referenced in JS but not its eventual growth after being referenced
 *   In 1.0 Python objects of type function never expire, so you will be leaking memory if you create Python lambdas in a loop (fixed in 1.1)
 *   [#3](https://github.com/mmomtchev/pymport/issues/3), `PyObject`s are leaking memory in synchronous loops
+*   [#30](https://github.com/mmomtchev/pymport/issues/30)], Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
 
 # Supported Versions
 
