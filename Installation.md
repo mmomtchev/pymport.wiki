@@ -39,6 +39,8 @@ npm i pymport --build-from-source --builtin_python
 `node-gyp` has first class support for `g++` on Linux, `clang` on macOS and MSVC 2019 on Windows.
 It also has a somewhat lower grade support for `clang` on Linux and on Windows.
 
+When rebuilding from source, you should be particularly mindful of mismatching versions of the underlying libraries. In particular, if your Python interpreter and pymport are built against OpenSSL 3.0 you will get random crashes if trying to use it on Node.js 16.x which is typically built with OpenSSL 1.1.
+
 # Using an existing Python environment without rebuilding from source (risky)
 
 This is valid on all OS, but it concerns mostly Windows users without a working C++ environment.
