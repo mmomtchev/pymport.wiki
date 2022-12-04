@@ -17,6 +17,7 @@
       "Inline-Python.md",
       "More-complex-examples.md",
       "Performance.md",
+      "Internals.md",
       "API.md"
     ]
   },
