@@ -16,46 +16,49 @@
         *   [Parameters](#parameters-1)
     *   [item](#item)
         *   [Parameters](#parameters-2)
+    *   [with](#with)
     *   [call](#call)
         *   [Parameters](#parameters-3)
+    *   [callAsync](#callasync)
+        *   [Parameters](#parameters-4)
     *   [toJS](#tojs)
     *   [valueOf](#valueof)
     *   [toString](#tostring)
     *   [iterator](#iterator)
     *   [int](#int)
-        *   [Parameters](#parameters-4)
-    *   [float](#float)
         *   [Parameters](#parameters-5)
-    *   [string](#string)
+    *   [float](#float)
         *   [Parameters](#parameters-6)
-    *   [dict](#dict)
+    *   [string](#string)
         *   [Parameters](#parameters-7)
-    *   [list](#list)
+    *   [dict](#dict)
         *   [Parameters](#parameters-8)
-    *   [tuple](#tuple)
+    *   [list](#list)
         *   [Parameters](#parameters-9)
-    *   [set](#set)
+    *   [tuple](#tuple)
         *   [Parameters](#parameters-10)
-    *   [frozenSet](#frozenset)
+    *   [set](#set)
         *   [Parameters](#parameters-11)
+    *   [frozenSet](#frozenset)
+        *   [Parameters](#parameters-12)
     *   [slice](#slice)
     *   [bytes](#bytes)
-        *   [Parameters](#parameters-12)
-    *   [bytearray](#bytearray)
         *   [Parameters](#parameters-13)
-    *   [memoryview](#memoryview)
+    *   [bytearray](#bytearray)
         *   [Parameters](#parameters-14)
+    *   [memoryview](#memoryview)
+        *   [Parameters](#parameters-15)
     *   [func](#func)
     *   [fromJS](#fromjs)
-        *   [Parameters](#parameters-15)
+        *   [Parameters](#parameters-16)
     *   [keys](#keys)
     *   [values](#values)
 *   [pymport](#pymport)
-    *   [Parameters](#parameters-16)
-*   [proxify](#proxify)
     *   [Parameters](#parameters-17)
-*   [pyval](#pyval)
+*   [proxify](#proxify)
     *   [Parameters](#parameters-18)
+*   [pyval](#pyval)
+    *   [Parameters](#parameters-19)
 *   [version](#version)
 *   [version](#version-1)
     *   [pythonRuntime](#pythonruntime)
@@ -93,7 +96,7 @@ Type: (number | undefined)
 
 The underlying Python type, equivalent to Python type() or JavaScript constructor
 
-Type: function (...args: Array\<any>): any
+Type: [PyObject](#pyobject)
 
 ### get
 
@@ -109,7 +112,7 @@ Returns **[PyObject](#pyobject)**&#x20;
 
 ### has
 
-Check if a property exists
+Check if a property exists. Equivalent to Python hasattr(o, name)
 
 Type: function (name: (string | any)): boolean
 
@@ -131,9 +134,17 @@ Type: function (index: any): [PyObject](#pyobject)
 
 Returns **boolean**&#x20;
 
+### with
+
+Runs the provided function in the context of this object, equivalent to Python with
+
+Type: function (fn: function (v: [PyObject](#pyobject)): T): T
+
+Returns **[PyObject](#pyobject)**&#x20;
+
 ### call
 
-Call a callable property from the object
+Call a callable PyObject, throws if the underlying object is not callable
 
 Type: function (...args: Array\<any>): [PyObject](#pyobject)
 
@@ -142,6 +153,18 @@ Type: function (...args: Array\<any>): [PyObject](#pyobject)
 *   `args` **...Array\<any>** function arguments
 
 Returns **[PyObject](#pyobject)**&#x20;
+
+### callAsync
+
+Asynchronously call a callable PyObject, rejects if the underlying object is not callable
+
+Type: function (...args: Array\<any>): Promise<[PyObject](#pyobject)>
+
+#### Parameters
+
+*   `args` **...Array\<any>** function arguments
+
+Returns **Promise<[PyObject](#pyobject)>**&#x20;
 
 ### toJS
 
