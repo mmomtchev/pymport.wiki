@@ -6,7 +6,7 @@ This is supported only on Windows x64, Linux x64 and macOS x64.
 npm i pymport
 ```
 
-This will install the pre-built `pymport` binaries and a self-contained Python 3.10 environment.
+This will install the pre-built `pymport` binaries and a self-contained Python 3.11 environment.
 
 You should use `pympip3` (or `npx pympip3` if `node_modules/.bin` is not in your `PATH`) to install packages into this environment. Running `pympip3 show pip` will show you where these packages live.
 
@@ -45,4 +45,4 @@ When rebuilding from source, you should be particularly mindful of mismatching v
 
 This is valid on all OS, but it concerns mostly Windows users without a working C++ environment.
 
-After installing the self-contained package, you can set the `PYTHONHOME`/`PYTHONPATH` variables to point Python to your existing environment. This requires Python 3.10, as Python libraries are not compatible across different versions.
+After installing the self-contained package, you can set the `PYTHONHOME`/`PYTHONPATH` variables to point Python to your existing environment. This requires Python 3.11, as Python libraries are not compatible across different versions.
