@@ -30,24 +30,30 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 
 # Known Issues
 
-*   In 1.0 the V8 GC does not take into account the memory held by a `PyObject`s when deciding if they should be GCed or when the heap limit has been reached
-*   In 1.1 and later the V8 GC takes into account the memory held by a `PyObject` when it is initially referenced in JS but not its eventual growth after being referenced
-*   In 1.0 Python objects of type function never expire, so you will be leaking memory if you create Python lambdas in a loop (fixed in 1.1)
-*   [#3](https://github.com/mmomtchev/pymport/issues/3), `PyObject`s are leaking memory in synchronous loops
-*   [#30](https://github.com/mmomtchev/pymport/issues/30)], Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
+- In 1.0 the V8 GC does not take into account the memory held by a `PyObject`s when deciding if they should be GCed or when the heap limit has been reached
+- In 1.1 and later the V8 GC takes into account the memory held by a `PyObject` when it is initially referenced in JS but not its eventual growth after being referenced
+- In 1.0 Python objects of type function never expire, so you will be leaking memory if you create Python lambdas in a loop (fixed in 1.1)
+- [#3](https://github.com/mmomtchev/pymport/issues/3), `PyObject`s are leaking memory in synchronous loops
+- [#19](https://github.com/mmomtchev/pymport/issues/19), Python 3.11 and npm 6 (Node.js 14.x) does not support rebuilding from source
+- [#30](https://github.com/mmomtchev/pymport/issues/30)], Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
 
 # Supported Versions
 
 `pymport` is unit-tested on all combinations of:
 
-| Platforms | Windows x64, Linux x64 and macOS x64 |
-| --------- | ------------------------------------ |
-| Node.js   | 14.x, 16.x and 18.x                  |
-| Python    | 3.8, 3.9, 3.10 and 3.11              |
+| Platforms | Versions                                                 |
+| --------- | -------------------------------------------------------- |
+| OS        | Windows 2019 & 2022, Ubuntu 20.04 & 22.04, macOS 11 & 12 (x86 only) |
+| Node.js   | 14.x, 16.x and 18.x                                      |
+| Python    | 3.8, 3.9, 3.10 and 3.11                                  |
+
+except for the following combinations that are not supported:
+
+* **Node.js 14.x with Python 3.11**: rebuilding from source is not possible because of the `node-gyp` version which is too old to support Python 3.11
+
+* **Node.js 14.x/16.x on Ubuntu 22.04**: rebuilding from source is not possible because Node.js has a built-in OpenSSL 1.1 while the system-provided Python is built vs OpenSSL 3.0
 
 # Future Plans
 
-*   More features allowing direct interaction with `PyObject`s from JS
-*   (longer term) Asynchronous calling / Promises on the JS side vs multi-threading on the Python side
 *   (longer term) Generate TypeScript bindings from the Python modules
 *   (longer term) **Using Node.js packages from Python**, ie, an eventual *`jimport`* project, is currently blocked by [PR#4352](https://github.com/nodejs/node/pull/43542)
