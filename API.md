@@ -487,7 +487,7 @@ Type: {pymport: {major: number, minor: number, patch: number, suffix: string}, p
 
 ### pythonRuntime
 
-Supported only on Python 3.11+
+Supported only on Python 3.10+
 
 Type: (null | string)
 
