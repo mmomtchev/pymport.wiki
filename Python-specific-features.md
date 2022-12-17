@@ -2,10 +2,21 @@
 
 Unlike Python, JavaScript does not support operator overloading. This means that some shortcuts in Python are to be expressed using their method call counterparts. For example `a[1]` is equivalent to `a.__getitem__(1)` and `a > b` is equivalent to `a.__gt__(b)`. For example, to add numpy arrays you can do:
 ```js
-const sum = a.get('__add__').call(b);
+const sum = a.get('__add__').call(b); // direct
+const sum = a.__add__(b);             // profixied
 ```
 
 Refer to the Python manual for the naming of the Python internal methods used for operator overloading.
+
+Alternatively, Python provides a builtin module called `operator` which exposes the full operator overloading semantics through a function call interface:
+
+```js
+const operator = pymport('operator');
+const sum = operator.get('add').call(a, b);  // direct
+const sum = operator.add(a, b);              // proxified
+```
+
+This has the added benefit of calling the right operator `+` when the type is not known in advance.
 
 # Using objects as subscript indices
 
