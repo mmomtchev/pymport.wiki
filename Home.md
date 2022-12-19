@@ -54,7 +54,7 @@ except for the following combinations that are not supported:
 
 * **Node.js 14.x/16.x on Ubuntu 22.04**: rebuilding from source is not possible because Node.js has a built-in OpenSSL 1.1 while the system-provided Python is built vs OpenSSL 3.0
 
-* **Python 3.11.1 on Windows**: An upstream bug renders this combination unusable [#44](https://github.com/mmomtchev/pymport/issues/44)]
+* **Python 3.11.1 on Windows**: An upstream bug requires a specific workaround in this case [#44](https://github.com/mmomtchev/pymport/issues/44)]
 
 # Future Plans
 
