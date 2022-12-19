@@ -36,6 +36,7 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 - [#3](https://github.com/mmomtchev/pymport/issues/3), `PyObject`s are leaking memory in synchronous loops
 - [#19](https://github.com/mmomtchev/pymport/issues/19), Python 3.11 and npm 6 (Node.js 14.x) does not support rebuilding from source
 - [#30](https://github.com/mmomtchev/pymport/issues/30)], Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
+- [#44](https://github.com/mmomtchev/pymport/issues/44)], Cannot load built-in modules with binary code when using Python 3.11.1 on Windows
 
 # Supported Versions
 
@@ -52,6 +53,8 @@ except for the following combinations that are not supported:
 * **Node.js 14.x with Python 3.11**: rebuilding from source is not possible because of the `node-gyp` version which is too old to support Python 3.11
 
 * **Node.js 14.x/16.x on Ubuntu 22.04**: rebuilding from source is not possible because Node.js has a built-in OpenSSL 1.1 while the system-provided Python is built vs OpenSSL 3.0
+
+* **Python 3.11.1 on Windows**: An upstream bug renders this combination unusable [#44](https://github.com/mmomtchev/pymport/issues/44)]
 
 # Future Plans
 
