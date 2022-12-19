@@ -38,24 +38,6 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 - [#30](https://github.com/mmomtchev/pymport/issues/30)], Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
 - [#44](https://github.com/mmomtchev/pymport/issues/44)], Cannot load built-in modules with binary code when using Python 3.11.1 on Windows
 
-# Supported Versions
-
-`pymport` is unit-tested on all combinations of:
-
-| Platforms | Versions                                                 |
-| --------- | -------------------------------------------------------- |
-| OS        | Windows 2019 & 2022, Ubuntu 20.04 & 22.04, macOS 11 & 12 (x86 only) |
-| Node.js   | 14.x, 16.x and 18.x                                      |
-| Python    | 3.8, 3.9, 3.10 and 3.11                                  |
-
-except for the following combinations that are not supported:
-
-* **Node.js 14.x with Python 3.11**: rebuilding from source is not possible because of the `node-gyp` version which is too old to support Python 3.11
-
-* **Node.js 14.x/16.x on Ubuntu 22.04**: rebuilding from source is not possible because Node.js has a built-in OpenSSL 1.1 while the system-provided Python is built vs OpenSSL 3.0
-
-* **Python 3.11.1 on Windows**: An upstream bug requires a specific workaround in this case [#44](https://github.com/mmomtchev/pymport/issues/44)]
-
 # Future Plans
 
 *   (longer term) Generate TypeScript bindings from the Python modules
