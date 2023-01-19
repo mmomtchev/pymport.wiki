@@ -22,43 +22,46 @@
     *   [callAsync](#callasync)
         *   [Parameters](#parameters-4)
     *   [toJS](#tojs)
+        *   [Parameters](#parameters-5)
     *   [valueOf](#valueof)
     *   [toString](#tostring)
     *   [iterator](#iterator)
-    *   [int](#int)
-        *   [Parameters](#parameters-5)
-    *   [float](#float)
+    *   [map](#map)
         *   [Parameters](#parameters-6)
-    *   [string](#string)
+    *   [int](#int)
         *   [Parameters](#parameters-7)
-    *   [dict](#dict)
+    *   [float](#float)
         *   [Parameters](#parameters-8)
-    *   [list](#list)
+    *   [string](#string)
         *   [Parameters](#parameters-9)
-    *   [tuple](#tuple)
+    *   [dict](#dict)
         *   [Parameters](#parameters-10)
-    *   [set](#set)
+    *   [list](#list)
         *   [Parameters](#parameters-11)
-    *   [frozenSet](#frozenset)
+    *   [tuple](#tuple)
         *   [Parameters](#parameters-12)
+    *   [set](#set)
+        *   [Parameters](#parameters-13)
+    *   [frozenSet](#frozenset)
+        *   [Parameters](#parameters-14)
     *   [slice](#slice)
     *   [bytes](#bytes)
-        *   [Parameters](#parameters-13)
-    *   [bytearray](#bytearray)
-        *   [Parameters](#parameters-14)
-    *   [memoryview](#memoryview)
         *   [Parameters](#parameters-15)
+    *   [bytearray](#bytearray)
+        *   [Parameters](#parameters-16)
+    *   [memoryview](#memoryview)
+        *   [Parameters](#parameters-17)
     *   [func](#func)
     *   [fromJS](#fromjs)
-        *   [Parameters](#parameters-16)
+        *   [Parameters](#parameters-18)
     *   [keys](#keys)
     *   [values](#values)
 *   [pymport](#pymport)
-    *   [Parameters](#parameters-17)
-*   [proxify](#proxify)
-    *   [Parameters](#parameters-18)
-*   [pyval](#pyval)
     *   [Parameters](#parameters-19)
+*   [proxify](#proxify)
+    *   [Parameters](#parameters-20)
+*   [pyval](#pyval)
+    *   [Parameters](#parameters-21)
 *   [version](#version)
 *   [version](#version-1)
     *   [pythonRuntime](#pythonruntime)
@@ -202,6 +205,13 @@ the memory overhead.
 
 Type: function (opts: {depth: number?, buffer: boolean?}): any
 
+#### Parameters
+
+*   `opts` **object?** options
+
+    *   `opts.depth` **number?** maximum recursion depth, undefined for unlimited
+    *   `opts.buffer` **boolean?** do not convert objects that implement only the Buffer protocol
+
 Returns **any**&#x20;
 
 ### valueOf
@@ -228,6 +238,19 @@ An object is iterable if it has length.
 Type: function (): Iterator<[PyObject](#pyobject)>
 
 Returns **string**&#x20;
+
+### map
+
+Create a new array populated with the results of calling a provided function on every element in the
+calling array.
+
+Works on all iterable objects.
+
+Type: function (callback: function (this: U, element: [PyObject](#pyobject), index: number, iterable: [PyObject](#pyobject)): T, thisArg: U): Array\<T>
+
+#### Parameters
+
+*   `this` **unknown?** optional this value to be provided to the function
 
 ### int
 
