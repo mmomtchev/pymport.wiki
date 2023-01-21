@@ -30,7 +30,8 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 
 # Known Issues
 
-- [#74](https://github.com/mmomtchev/pymport/issues/74) The V8 GC takes into account the memory held by a `PyObject` when it is initially referenced in JS but not its eventual growth after being referenced 
+- [#74](https://github.com/mmomtchev/pymport/issues/74), The V8 GC takes into account the memory held by a `PyObject` when it is initially referenced in JS but not its eventual growth after being referenced
+- [#69](https://github.com/mmomtchev/pymport/issues/69), Loading and unloading `pymport` in a `worker_thread` can leak TLS memory
 - [#3](https://github.com/mmomtchev/pymport/issues/3), `PyObject`s are leaking memory in synchronous loops
 - [#19](https://github.com/mmomtchev/pymport/issues/19), Python 3.11 and npm 6 (Node.js 14.x) does not support rebuilding from source
 - [#30](https://github.com/mmomtchev/pymport/issues/30), Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
