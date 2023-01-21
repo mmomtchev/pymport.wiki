@@ -35,7 +35,7 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 - [#19](https://github.com/mmomtchev/pymport/issues/19), Python 3.11 and npm 6 (Node.js 14.x) does not support rebuilding from source
 - [#30](https://github.com/mmomtchev/pymport/issues/30), Using an external Python interpreter compiled against OpenSSL 3.0 on recent distributions (Ubuntu 22.04 for example) is not compatible with Node.js 16.x and results in a crash when loading modules that depend on SSL (numpy for example)
 - [#44](https://github.com/mmomtchev/pymport/issues/44), Cannot load built-in modules with binary code when using Python 3.11.1 on Windows
-- [#69](https://github.com/mmomtchev/pymport/issues/69), `pymport` leaks TLS memory when loaded and unloaded in a `worker_thread`
+- [#75](https://github.com/mmomtchev/pymport/issues/75), Background Python operations can block the event loop
 
 # Future Plans
 
