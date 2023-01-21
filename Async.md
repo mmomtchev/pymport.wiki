@@ -1,6 +1,15 @@
 ***[New in 1.3]*** 
 
+# Introduction
+
 Full multi-threading safety is guaranteed and `worker_thread`s are supported.
+
+Quick reminder of the status of multithreading in Python and JavaScript (Node.js):
+
+* Python: only one thread can actually execute Python code at any given moment but threads can access each other's objects (**shared memory model**), binary extensions have no limitations
+* JavaScript: all threads can run at the same time but cannot access each other's objects (**separate isolates model**), binary extensions have no limitations
+
+**[New in 1.4]** Thread-safe bootstrap and shutdown is also supported allowing to load and unload the module at will in a `worker_thread`. See [#69](https://github.com/mmomtchev/pymport/issues/69).
 
 # Asynchronous execution
 
