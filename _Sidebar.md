@@ -8,6 +8,7 @@
   * [Inline Python](./Inline-Python)
   * [More complex examples](./More-complex-examples)
   * [Performance](./Performance)
+  * [vs Pyodide](./vs-Pyodide)
   * [Internals](./Internals)
   * [API](./API)
 
