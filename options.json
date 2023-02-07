@@ -17,6 +17,7 @@
       "Inline-Python.md",
       "More-complex-examples.md",
       "Performance.md",
+      "Converting-numpy-arrays.md",
       "vs-Pyodide.md",
       "Internals.md",
       "API.md"
