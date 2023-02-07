@@ -48,10 +48,10 @@ const ref = np.frombuffer(PyObject.memoryview(b.data),
 const a = np.arange(6, {dtype: np.int32}).reshape(2, 3);
 
 // Conversion by copying values
-const copy1 = array(a.flatten().tolist().toJS(), {shape: [2, 3]})
+const copy1 = array(a.flatten().tolist().toJS(), {shape: a.shape})
 
 // Conversion by copying the backing store
-const copy2 = array(new Int32Array(a.toJS().buffer), {shape: [2, 3]})
+const copy2 = array(new Int32Array(a.toJS().buffer), {shape: a.shape})
 ```
 
 ### From JavaScript to Python
