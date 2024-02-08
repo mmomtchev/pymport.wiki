@@ -15,7 +15,7 @@ Python stdlib support | all | most
 Existing external environment support | yes, but must compile C++ | no
 Special semantics for expressing all missing language features | yes | yes
 Performance | native |  3x to 5x slower |
-Interpreter support | Standard CPython, latest 3.10 version comes built-in | Modified recent CPython
+Interpreter support | Standard CPython, latest 3.12 version comes built-in | Modified recent CPython
 Using Python objects from JS | yes, with a transparent `Proxy` | yes, with a transparent `Proxy`
 Using JS objects from Python | not directly, must copy-convert with `fromJS` before calling Python | yes, with a transparent proxy type from the `js` module
 Round-trip conversion of objects restores the original | only Python to JS to Python | both
