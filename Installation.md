@@ -30,7 +30,7 @@ export LIBS="..."
 npm i pymport --build-from-source --external_python
 ```
 
-If you need to reproduce the fully integrated Python build you can run
+If you need to reproduce the fully integrated Python build, you will need `conan>=2.0.0` from `pip` and then you can run:
 
 ```shell
 npm i pymport --build-from-source --builtin_python
@@ -45,4 +45,4 @@ When rebuilding from source, you should be particularly mindful of mismatching v
 
 This is valid on all OS, but it concerns mostly Windows users without a working C++ environment.
 
-After installing the self-contained package, you can set the `PYTHONHOME`/`PYTHONPATH` variables to point Python to your existing environment. This requires Python 3.11, as Python libraries are not compatible across different versions.
+After installing the self-contained package, you can set the `PYTHONHOME`/`PYTHONPATH` variables to point Python to your existing environment. This requires having the same minor version of Python as the built-in module, as Python libraries are not compatible across different minor versions. If the version is an exact match, you don't need to do anything. If the patch versions differ, it is highly recommended to use the Python interpreter shared library that comes with your Python installation instead of the one bundled with the module - by setting `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (macOS). On Windows, make sure that `PATH` is set accordingly.
