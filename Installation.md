@@ -1,6 +1,6 @@
 # Fully self-contained package (easier install)
 
-This is supported only on Windows x64, Linux x64 and macOS x64.
+This is supported only on Windows x64, Linux x64 and macOS x64/arm64.
 
 ```shell
 npm i pymport
@@ -11,6 +11,8 @@ This will install the pre-built `pymport` binaries and a self-contained Python 3
 You should use `pympip3` (or `npx pympip3` if `node_modules/.bin` is not in your `PATH`) to install packages into this environment. Running `pympip3 show pip` will show you where these packages live.
 
 `pympip3` is simply a redirection to `node_modules/pymport/lib/binding/<platform>/python -m pip`.
+
+This is the best way to start using `pymport`. It does not require any setup but it is less efficient since the built-in interpreter is a huge completely static build which is slower to start and consumes slightly more memory.
 
 # Using an existing Python environment (more compatible and more robust)
 
@@ -40,6 +42,8 @@ npm i pymport --build-from-source --builtin_python
 It also has a somewhat lower grade support for `clang` on Linux and on Windows.
 
 When rebuilding from source, you should be particularly mindful of mismatching versions of the underlying libraries. In particular, if your Python interpreter and pymport are built against OpenSSL 3.0 you will get random crashes if trying to use it on Node.js 16.x which is typically built with OpenSSL 1.1.
+
+This is the most versatile and efficient way to use `pymport`. It will integrate with your existing Python environment.
 
 # Using an existing Python environment without rebuilding from source (risky)
 
