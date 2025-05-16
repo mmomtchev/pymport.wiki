@@ -38,6 +38,7 @@ In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH
 - [#44](https://github.com/mmomtchev/pymport/issues/44), Cannot load built-in modules with binary code when using Python 3.11.1 on Windows
 - [#75](https://github.com/mmomtchev/pymport/issues/75), Background Python operations can block the event loop
 - [#103](https://github.com/mmomtchev/pymport/issues/103), When using the Node.js debugger, stepping over the final iteration of a loop that uses a Python iterable - such as `for (const pyObject of pyList)` - may lead to a crash of V8
+- [#396](https://github.com/mmomtchev/pymport/issues/396), Certificate chain validation problems on macOS - `SSL: CERTIFICATE_VERIFY_FAILED` - if OpenSSL homebrew is not installed
 
 # Future Plans
 
