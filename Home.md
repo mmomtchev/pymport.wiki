@@ -19,14 +19,18 @@ Functions also can be freely passed between the two interpreters. Every time a c
 
 `pymport` is made for using Python libraries in Node.js. When importing Python modules, by default `pymport` will search only the library paths.
 
-In order to import a user module from the current directory, or any other user directory, `PYTHONPATH` must be set accordingly *before* initializing Python. In CommonJS this can be set before the `require`:
+In order to import a user module from the current directory, or any other user directory, you can set the `PYTHONPATH` variable *before* initializing Python.
+
+From the code itself, you can add the path to `sys.path`:
 
 ```js
-process.env['PYTHONPATH'] = _dirname;
-const { pymport } = require('pymport');
-```
+import { pymport } from 'pymport/proxified';
 
-In TypeScript or ES6, there is no easy way to do this - in this case `PYTHONPATH` should be set from the environment.
+const sys = pymportProxified('sys');
+// Insert at position 1 as in Python position 0
+// is usually the current directory
+sys.path.insert(1, __dirname);
+```
 
 # Known Issues
 
