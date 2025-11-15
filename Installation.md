@@ -35,7 +35,7 @@ npm i pymport --build-from-source --external_python
 If you need to reproduce the fully integrated Python build, you will need `conan>=2.0.0` from `pip` and then you can run:
 
 ```shell
-BUILTIN_PYTHON_VERSION=3.12.10 npm i pymport --build-from-source --builtin_python
+BUILTIN_PYTHON_VERSION=3.12.12 npm i pymport --build-from-source --builtin_python
 ```
 
 This will automatically download the Python sources. The Windows build is self-contained. On Linux and macOS, you will need `conan` which will be used to retrieve the dependencies.
